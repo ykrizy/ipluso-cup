@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPLUSO CUP 2026 — Inscrição</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:    #CC0000;
+      --red-d:  #A80000;
+      --red-l:  #E60000;
+      --gold:   #D4AF37;
+      --dark:   #111111;
+      --grey:   #F4F4F4;
+      --text:   #1A1A1A;
+      --muted:  #888888;
+      --white:  #FFFFFF;
+      --font-h: 'Barlow Condensed', sans-serif;
+      --font-b: 'Barlow', sans-serif;
+      --radius: 4px;
+      --shadow: 0 8px 40px rgba(0,0,0,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-b);
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 0 40px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .nav-logo-mark {
+      width: 40px; height: 40px;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-texts {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .nav-logo-ipluso {
+      font-family: var(--font-b);
+      font-size: 13px; font-weight: 700;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 3px;
+      text-transform: lowercase;
+    }
+
+    .nav-logo-escad {
+      font-family: var(--font-h);
+      font-size: 19px; font-weight: 900;
+      color: var(--white);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .nav-logo-escad span {
+      color: rgba(255,255,255,0.35);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+    }
+
+    .nav-sep {
+      width: 1px; height: 28px;
+      background: rgba(255,255,255,0.12);
+      margin: 0 4px;
+    }
+
+    .nav-cta {
+      background: var(--red);
+      color: var(--white);
+      font-family: var(--font-h);
+      font-size: 14px; font-weight: 800;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 10px 24px;
+      text-decoration: none;
+      transition: background .2s;
+    }
+    .nav-cta:hover { background: var(--red-l); }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--red);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding-top: 64px;
+    }
+
+    /* Grid texture */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,0,0,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.07) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    /* Diagonal dark slice */
+    .hero-slice {
+      position: absolute;
+      top: 0; right: -60px; bottom: 0;
+      width: 42%;
+      background: rgba(0,0,0,0.18);
+      transform: skewX(-6deg);
+    }
+
+    /* Dot pattern */
+    .hero-dots {
+      position: absolute;
+      bottom: 60px; left: 60px;
+      width: 160px; height: 160px;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.22) 2px, transparent 2px);
+      background-size: 18px 18px;
+    }
+
+    .hero-dots-r {
+      position: absolute;
+      top: 100px; right: 80px;
+      width: 120px; height: 120px;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.15) 2px, transparent 2px);
+      background-size: 16px 16px;
+    }
+
+    /* Player silhouettes */
+    .hero-player-l {
+      position: absolute;
+      left: -20px; bottom: 0;
+      height: 72%; width: auto;
+      opacity: 0.12;
+    }
+
+    .hero-player-r {
+      position: absolute;
+      right: 40px; bottom: 0;
+      height: 80%; width: auto;
+      opacity: 0.14;
+      transform: scaleX(-1);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 60px;
+      width: 100%;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: rgba(255,255,255,0.85);
+      font-family: var(--font-h);
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 5px; text-transform: uppercase;
+      padding: 8px 20px;
+      margin-bottom: 32px;
+    }
+
+    .hero-eyebrow .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--white);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    .hero-title {
+      font-family: var(--font-h);
+      font-size: clamp(72px, 10vw, 140px);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 0.85;
+      text-transform: uppercase;
+      letter-spacing: -2px;
+      margin-bottom: 8px;
+    }
+
+    .hero-title-sub {
+      font-family: var(--font-h);
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 700;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 12px;
+      text-transform: uppercase;
+      margin-bottom: 36px;
+    }
+
+    .hero-desc {
+      font-size: 18px;
+      color: rgba(255,255,255,0.8);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+
+    .hero-desc strong { color: var(--white); }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--white);
+      color: var(--red);
+      font-family: var(--font-h);
+      font-size: 16px; font-weight: 900;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 18px 44px;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform .15s, box-shadow .15s;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(0,0,0,0.3); }
+
+    .btn-ghost {
+      color: rgba(255,255,255,0.7);
+      font-family: var(--font-h);
+      font-size: 15px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 18px 0;
+      border-bottom: 2px solid rgba(255,255,255,0.25);
+      transition: color .2s, border-color .2s;
+    }
+    .btn-ghost:hover { color: var(--white); border-color: var(--white); }
+
+    /* Hero stats */
+    .hero-stats {
+      position: absolute;
+      bottom: 60px; right: 60px;
+      z-index: 10;
+      display: flex;
+      gap: 0;
+    }
+
+    .hero-stat {
+      padding: 20px 32px;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+    }
+
+    .hero-stat:not(:last-child) { border-right: none; }
+
+    .hero-stat-num {
+      font-family: var(--font-h);
+      font-size: 42px; font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .hero-stat-label {
+      font-size: 10px; font-weight: 700;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 3px; text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* Football ball */
+    .hero-ball {
+      position: absolute;
+      top: 50%;
+      right: 18%;
+      transform: translateY(-50%);
+      z-index: 5;
+      opacity: 0.08;
+    }
+
+    /* ── Section shared ── */
+    section { position: relative; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .section-label {
+      font-family: var(--font-h);
+      font-size: 12px; font-weight: 800;
+      letter-spacing: 6px; text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      max-width: 60px;
+      height: 2px;
+      background: var(--red);
+    }
+
+    .section-title {
+      font-family: var(--font-h);
+      font-size: clamp(42px, 6vw, 72px);
+      font-weight: 900;
+      color: var(--text);
+      line-height: 0.9;
+      text-transform: uppercase;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+    }
+
+    .section-title span { color: var(--red); }
+
+    .section-desc {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    /* ── Features ── */
+    .features {
+      background: var(--dark);
+      padding: 100px 0;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1px;
+      background: rgba(255,255,255,0.06);
+      margin-top: 64px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .feature-card {
+      background: var(--dark);
+      padding: 40px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: background .2s;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--red);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s;
+    }
+
+    .feature-card:hover { background: #1a1a1a; }
+    .feature-card:hover::before { transform: scaleX(1); }
+
+    .feature-icon {
+      width: 52px; height: 52px;
+      background: rgba(204,0,0,0.12);
+      border: 1px solid rgba(204,0,0,0.25);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .feature-icon svg { width: 26px; height: 26px; }
+
+    .feature-name {
+      font-family: var(--font-h);
+      font-size: 24px; font-weight: 800;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .feature-desc {
+      font-size: 14px;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.6;
+    }
+
+    .features .section-title { color: var(--white); }
+    .features .section-desc { color: rgba(255,255,255,0.45); }
+
+    /* ── Info strip ── */
+    .info-strip {
+      background: var(--red);
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .info-strip-inner {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .info-item {
+      flex: 1;
+      padding: 40px 48px;
+      border-right: 1px solid rgba(255,255,255,0.15);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .info-item:last-child { border-right: none; }
+
+    .info-item-label {
+      font-family: var(--font-h);
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 5px; text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+    }
+
+    .info-item-value {
+      font-family: var(--font-h);
+      font-size: 32px; font-weight: 900;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      line-height: 1.1;
+    }
+
+    /* ── How it works ── */
+    .how {
+      padding: 100px 0;
+      background: var(--grey);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2px;
+      margin-top: 64px;
+    }
+
+    .step {
+      background: var(--white);
+      padding: 40px 32px;
+      position: relative;
+    }
+
+    .step-num {
+      font-family: var(--font-h);
+      font-size: 80px; font-weight: 900;
+      color: rgba(204,0,0,0.08);
+      line-height: 1;
+      margin-bottom: 16px;
+      letter-spacing: -3px;
+    }
+
+    .step-title {
+      font-family: var(--font-h);
+      font-size: 22px; font-weight: 800;
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .step-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .step-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--red);
+    }
+
+    /* ── Form section ── */
+    .form-section {
+      padding: 100px 0;
+      background: var(--white);
+    }
+
+    .form-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 80px;
+      align-items: start;
+      margin-top: 64px;
+    }
+
+    /* Left panel */
+    .form-info-panel {
+      position: sticky;
+      top: 84px;
+    }
+
+    .info-card {
+      background: var(--red);
+      padding: 40px;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .info-card::before {
+      content: '';
+      position: absolute;
+      top: -30px; right: -30px;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+    }
+
+    .info-card-title {
+      font-family: var(--font-h);
+      font-size: 13px; font-weight: 800;
+      letter-spacing: 4px; text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 8px;
+    }
+
+    .info-card-value {
+      font-family: var(--font-h);
+      font-size: 28px; font-weight: 900;
+      color: var(--white);
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .rules-box {
+      border: 1.5px solid #e8e8e8;
+      padding: 32px;
+    }
+
+    .rules-box h4 {
+      font-family: var(--font-h);
+      font-size: 14px; font-weight: 800;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--red);
+    }
+
+    .rules-list {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+
+    .rules-list li {
+      font-size: 14px;
+      color: var(--muted);
+      padding-left: 20px;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .rules-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    /* Right: Form */
+    .form-card {
+      background: var(--dark);
+      padding: 56px;
+    }
+
+    .form-card-title {
+      font-family: var(--font-h);
+      font-size: 36px; font-weight: 900;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .form-card-sub {
+      font-size: 14px;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 40px;
+    }
+
+    .form-divider {
+      height: 1px;
+      background: rgba(255,255,255,0.08);
+      margin-bottom: 40px;
+    }
+
+    .form-group-title {
+      font-family: var(--font-h);
+      font-size: 12px; font-weight: 800;
+      letter-spacing: 5px; text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 20px;
+      display: flex; align-items: center; gap: 12px;
+    }
+
+    .form-group-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .form-field.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 12px; font-weight: 600;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 2px; text-transform: uppercase;
+    }
+
+    label .req { color: var(--red); margin-left: 2px; }
+
+    input, select, textarea {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--white);
+      font-family: var(--font-b);
+      font-size: 15px;
+      padding: 14px 16px;
+      outline: none;
+      transition: border-color .2s, background .2s;
+      width: 100%;
+      border-radius: 0;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.2); }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--red);
+      background: rgba(204,0,0,0.06);
+    }
+
+    select option { background: #1a1a1a; color: var(--white); }
+
+    textarea { resize: vertical; min-height: 80px; }
+
+    /* Players block */
+    .players-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .player-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .player-num {
+      width: 32px; height: 32px;
+      background: rgba(204,0,0,0.15);
+      border: 1px solid rgba(204,0,0,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-h);
+      font-size: 14px; font-weight: 800;
+      color: var(--red);
+      flex-shrink: 0;
+    }
+
+    .player-row input { margin-bottom: 0; }
+
+    .add-player-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      border: 1px dashed rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.4);
+      font-family: var(--font-h);
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 12px 20px;
+      cursor: pointer;
+      transition: border-color .2s, color .2s;
+      margin-top: 6px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .add-player-btn:hover {
+      border-color: rgba(204,0,0,0.5);
+      color: var(--red);
+    }
+
+    .remove-player-btn {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.2);
+      cursor: pointer;
+      font-size: 18px;
+      padding: 4px 8px;
+      line-height: 1;
+      transition: color .2s;
+      flex-shrink: 0;
+    }
+
+    .remove-player-btn:hover { color: var(--red); }
+
+    /* Checkbox */
+    .checkbox-field {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .checkbox-field input[type="checkbox"] {
+      width: 20px; height: 20px;
+      flex-shrink: 0;
+      cursor: pointer;
+      margin-top: 2px;
+      accent-color: var(--red);
+    }
+
+    .checkbox-field label {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0;
+      text-transform: none;
+      font-weight: 400;
+      line-height: 1.5;
+      cursor: pointer;
+    }
+
+    .checkbox-field label a {
+      color: var(--red);
+      text-decoration: none;
+    }
+
+    /* Submit */
+    .btn-submit {
+      width: 100%;
+      background: var(--red);
+      color: var(--white);
+      font-family: var(--font-h);
+      font-size: 18px; font-weight: 900;
+      letter-spacing: 3px; text-transform: uppercase;
+      padding: 20px;
+      border: none;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-submit:hover { background: var(--red-l); transform: translateY(-1px); }
+    .btn-submit:active { transform: translateY(0); }
+
+    .btn-submit:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Success state */
+    .success-screen {
+      display: none;
+      text-align: center;
+      padding: 60px 40px;
+    }
+
+    .success-screen.show { display: block; }
+
+    .success-icon {
+      width: 80px; height: 80px;
+      background: rgba(204,0,0,0.1);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+      border: 2px solid rgba(204,0,0,0.3);
+    }
+
+    .success-title {
+      font-family: var(--font-h);
+      font-size: 42px; font-weight: 900;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .success-sub {
+      font-size: 15px;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.6;
+    }
+
+    .success-team {
+      font-family: var(--font-h);
+      font-size: 28px; font-weight: 900;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin: 20px 0 8px;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: #0a0a0a;
+      padding: 60px 0 32px;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      margin-bottom: 32px;
+    }
+
+    .footer-brand h3 {
+      font-family: var(--font-h);
+      font-size: 32px; font-weight: 900;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+    }
+
+    .footer-brand h3 span { color: var(--red); }
+
+    .footer-brand p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 1px;
+    }
+
+    .footer-links h4 {
+      font-family: var(--font-h);
+      font-size: 12px; font-weight: 800;
+      letter-spacing: 4px; text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 16px;
+    }
+
+    .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+    .footer-links ul li a {
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .footer-links ul li a:hover { color: var(--white); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-bottom p {
+      font-size: 12px;
+      color: rgba(255,255,255,0.2);
+      letter-spacing: 1px;
+    }
+
+    .escad-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(204,0,0,0.12);
+      border: 1px solid rgba(204,0,0,0.25);
+      padding: 8px 16px;
+      font-family: var(--font-h);
+      font-size: 12px; font-weight: 800;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .escad-badge span { color: var(--red); }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      nav { padding: 0 20px; }
+      .hero-content { padding: 60px 24px; }
+      .hero-stats { position: static; margin-top: 48px; display: flex; flex-wrap: wrap; }
+      .hero-stat { flex: 1; min-width: 100px; }
+      .hero-player-l, .hero-player-r { display: none; }
+      .container { padding: 0 24px; }
+      .form-layout { grid-template-columns: 1fr; gap: 40px; }
+      .form-info-panel { position: static; }
+      .form-card { padding: 36px 24px; }
+      .form-row { grid-template-columns: 1fr; }
+      .info-strip-inner { flex-direction: column; }
+      .info-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.15); }
+      .footer-top { flex-direction: column; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .hero-title { font-size: 60px; }
+      .steps { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <!-- ESCAD logo mark: red square + globe -->
+      <svg class="nav-logo-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="40" height="40" fill="#CC0000"/>
+        <!-- Globe outline -->
+        <circle cx="20" cy="20" r="11" stroke="white" stroke-width="1.4"/>
+        <!-- Central meridian ellipse -->
+        <ellipse cx="20" cy="20" rx="5.5" ry="11" stroke="white" stroke-width="1.4"/>
+        <!-- Equator -->
+        <line x1="9" y1="20" x2="31" y2="20" stroke="white" stroke-width="1.4"/>
+        <!-- Upper latitude -->
+        <path d="M12 14.5 Q20 12.5 28 14.5" stroke="white" stroke-width="1.2" fill="none"/>
+        <!-- Lower latitude -->
+        <path d="M12 25.5 Q20 27.5 28 25.5" stroke="white" stroke-width="1.2" fill="none"/>
+      </svg>
+      <div class="nav-sep"></div>
+      <div class="nav-logo-texts">
+        <div class="nav-logo-ipluso">ipluso</div>
+        <div class="nav-logo-escad">ESCAD <span>· CUP 2026</span></div>
+      </div>
+    </a>
+    <a href="#inscricao" class="nav-cta">Inscrever Equipa</a>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-slice"></div>
+    <div class="hero-dots"></div>
+    <div class="hero-dots-r"></div>
+
+    <!-- Big background ball -->
+    <svg class="hero-ball" width="560" height="560" viewBox="0 0 560 560">
+      <circle cx="280" cy="280" r="260" fill="none" stroke="white" stroke-width="4"/>
+      <path d="M280 60 L350 120 L330 200 L230 200 L210 120 Z" fill="white"/>
+      <path d="M60 360 L130 310 L210 360 L190 440 L80 430 Z" fill="white"/>
+      <path d="M500 360 L430 310 L350 360 L370 440 L480 430 Z" fill="white"/>
+      <path d="M230 200 L210 360 L350 360 L330 200 Z" fill="rgba(255,255,255,0.08)"/>
+    </svg>
+
+    <!-- Player left -->
+    <svg class="hero-player-l" viewBox="0 0 300 580" fill="white">
+      <ellipse cx="150" cy="55" rx="42" ry="46"/>
+      <rect x="112" y="96" width="76" height="130" rx="14"/>
+      <rect x="72" y="108" width="44" height="106" rx="12" transform="rotate(-28 94 161)"/>
+      <rect x="200" y="104" width="44" height="106" rx="12" transform="rotate(24 222 157)"/>
+      <rect x="104" y="216" width="44" height="130" rx="12" transform="rotate(-14 126 281)"/>
+      <rect x="160" y="216" width="44" height="130" rx="12" transform="rotate(16 182 281)"/>
+      <rect x="86" y="336" width="46" height="52" rx="10" transform="rotate(-8 109 362)"/>
+      <rect x="172" y="336" width="46" height="52" rx="10" transform="rotate(10 195 362)"/>
+      <circle cx="270" cy="220" r="44" fill="none" stroke="white" stroke-width="8"/>
+      <path d="M252 202 L288 238 M288 202 L252 238" stroke="white" stroke-width="6"/>
+      <circle cx="270" cy="220" r="14"/>
+    </svg>
+
+    <!-- Player right -->
+    <svg class="hero-player-r" viewBox="0 0 300 580" fill="white">
+      <ellipse cx="150" cy="55" rx="42" ry="46"/>
+      <rect x="112" y="96" width="76" height="130" rx="14"/>
+      <rect x="72" y="108" width="44" height="106" rx="12" transform="rotate(-22 94 161)"/>
+      <rect x="200" y="104" width="44" height="106" rx="12" transform="rotate(32 222 157)"/>
+      <rect x="104" y="216" width="44" height="130" rx="12" transform="rotate(-18 126 281)"/>
+      <rect x="160" y="216" width="44" height="130" rx="12" transform="rotate(24 182 281)"/>
+      <rect x="86" y="336" width="46" height="52" rx="10" transform="rotate(-6 109 362)"/>
+      <rect x="172" y="336" width="46" height="52" rx="10" transform="rotate(14 195 362)"/>
+    </svg>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <!-- ESCAD globe mark (white version) -->
+        <svg width="22" height="22" viewBox="0 0 40 40" fill="none" style="flex-shrink:0;">
+          <rect width="40" height="40" fill="rgba(255,255,255,0.15)" rx="2"/>
+          <circle cx="20" cy="20" r="11" stroke="white" stroke-width="1.6"/>
+          <ellipse cx="20" cy="20" rx="5.5" ry="11" stroke="white" stroke-width="1.6"/>
+          <line x1="9" y1="20" x2="31" y2="20" stroke="white" stroke-width="1.6"/>
+          <path d="M12 14.5 Q20 12.5 28 14.5" stroke="white" stroke-width="1.3" fill="none"/>
+          <path d="M12 25.5 Q20 27.5 28 25.5" stroke="white" stroke-width="1.3" fill="none"/>
+        </svg>
+        <span class="dot"></span>
+        ESCAD · IPLUSO · Torneio Oficial 2026
+      </div>
+      <h1 class="hero-title">IPLUSO<br>CUP</h1>
+      <p class="hero-title-sub">2026</p>
+      <p class="hero-desc">
+        O torneio de futebol oficial da <strong>Escola Superior de Ciências da Administração do IPLUSO.</strong>
+        Forma a tua equipa, joga pelo título e faz história.
+      </p>
+      <div class="hero-actions">
+        <a href="#inscricao" class="btn-primary">Inscrever Equipa →</a>
+        <a href="#como-funciona" class="btn-ghost">Como Funciona ↓</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">16</div>
+          <div class="hero-stat-label">Equipas</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">7</div>
+          <div class="hero-stat-label">Jogadores</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">Jun</div>
+          <div class="hero-stat-label">Mês dos Jogos</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">1°</div>
+          <div class="hero-stat-label">Edição</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── INFO STRIP ── -->
+  <div class="info-strip">
+    <div class="info-strip-inner">
+      <div class="info-item">
+        <div class="info-item-label">Prazo de Inscrição</div>
+        <div class="info-item-value">31 Maio 2026</div>
+      </div>
+      <div class="info-item">
+        <div class="info-item-label">Início do Torneio</div>
+        <div class="info-item-value">Junho 2026</div>
+      </div>
+      <div class="info-item">
+        <div class="info-item-label">Local</div>
+        <div class="info-item-value">Campus IPLUSO</div>
+      </div>
+      <div class="info-item">
+        <div class="info-item-label">Inscrição</div>
+        <div class="info-item-value">Gratuita</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FEATURES ── -->
+  <section class="features">
+    <div class="container">
+      <div class="section-label">O Torneio</div>
+      <h2 class="section-title">MAIS DO QUE<br><span>FUTEBOL</span></h2>
+      <p class="section-desc">O IPLUSO CUP é uma celebração do desporto, camaradagem e espírito académico da ESCAD.</p>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 26 26" fill="none">
+              <path d="M5 5h16v9a8 8 0 01-16 0V5z" stroke="#CC0000" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="10" y="17" width="6" height="4" fill="#CC0000"/>
+              <rect x="7" y="20" width="12" height="2.5" rx="1" fill="#CC0000"/>
+              <path d="M5 9H2M21 9h3" stroke="#CC0000" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="feature-name">Grandes Jogos</div>
+          <div class="feature-desc">Partidas a sério, com árbitros, fases de grupos e eliminatórias até à grande final.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 26 26" fill="none">
+              <circle cx="9" cy="8" r="4" stroke="#CC0000" stroke-width="2"/>
+              <circle cx="17" cy="8" r="4" stroke="#CC0000" stroke-width="2"/>
+              <path d="M3 22c0-4 2.7-7 6-7h8c3.3 0 6 3 6 7" stroke="#CC0000" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="feature-name">Equipas Destaque</div>
+          <div class="feature-desc">Equipas mistas de 5 a 7 jogadores, abertas a todos os alunos da ESCAD IPLUSO.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 26 26" fill="none">
+              <path d="M13 3l2.5 7H23l-6 4.5 2.5 7-6.5-4.5-6.5 4.5 2.5-7L3 10h7.5z" fill="#CC0000"/>
+            </svg>
+          </div>
+          <div class="feature-name">Muita Emoção</div>
+          <div class="feature-desc">Adrenalina, golo de última hora e momentos que ficam para sempre na memória.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 26 26" fill="none">
+              <path d="M13 3l2.5 7H23l-6 4.5 2.5 7-6.5-4.5-6.5 4.5 2.5-7L3 10h7.5z" stroke="#CC0000" stroke-width="2" fill="none"/>
+            </svg>
+          </div>
+          <div class="feature-name">Fair Play</div>
+          <div class="feature-desc">Respeito, lealdade e espírito desportivo — os três pilares do IPLUSO CUP.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 26 26" fill="none">
+              <path d="M7 6h12v7a6 6 0 01-12 0V6z" stroke="#D4AF37" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="10" y="17" width="6" height="3" fill="#D4AF37"/>
+              <rect x="7" y="19" width="12" height="2.5" rx="1" fill="#D4AF37"/>
+            </svg>
+          </div>
+          <div class="feature-name">Premiação</div>
+          <div class="feature-desc">Troféus, medalhas e reconhecimento para os campeões e melhores jogadores.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 26 26" fill="none">
+              <circle cx="13" cy="13" r="9" stroke="#CC0000" stroke-width="2"/>
+              <path d="M13 8v5l3 3" stroke="#CC0000" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="feature-name">Calendário Fixo</div>
+          <div class="feature-desc">Jogos ao longo de Junho 2026, com horários que não interferem com as aulas.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HOW IT WORKS ── -->
+  <section class="how" id="como-funciona">
+    <div class="container">
+      <div class="section-label">Processo</div>
+      <h2 class="section-title">COMO<br><span>FUNCIONA</span></h2>
+      <p class="section-desc">Do registo ao troféu — em quatro passos simples.</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-bar"></div>
+          <div class="step-num">01</div>
+          <div class="step-title">Inscreve-te</div>
+          <div class="step-desc">Preenche o formulário com o nome da equipa, jogadores e turma. Inscrição gratuita até 31 de Maio.</div>
+        </div>
+        <div class="step">
+          <div class="step-bar"></div>
+          <div class="step-num">02</div>
+          <div class="step-title">Confirmação</div>
+          <div class="step-desc">Recebes confirmação por email com todos os detalhes do torneio e o calendário de jogos.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-bar"></div>
+          <div class="step-title">Joga!</div>
+          <div class="step-desc">Fase de grupos em Junho, seguida de eliminatórias. Cada jogo tem árbitro e registo de resultados.</div>
+        </div>
+        <div class="step">
+          <div class="step-bar"></div>
+          <div class="step-num">04</div>
+          <div class="step-title">Campeão!</div>
+          <div class="step-desc">A equipa vencedora levanta o troféu IPLUSO CUP 2026 numa cerimônia de entrega de prémios.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FORM ── -->
+  <section class="form-section" id="inscricao">
+    <div class="container">
+      <div class="section-label">Formulário</div>
+      <h2 class="section-title">INSCRIÇÃO<br><span>DA EQUIPA</span></h2>
+      <p class="section-desc">Vagas limitadas a 16 equipas. Garante o teu lugar antes de 31 de Maio.</p>
+
+      <div class="form-layout">
+        <!-- Left info panel -->
+        <div class="form-info-panel">
+          <div class="info-card">
+            <div class="info-card-title">Prazo Limite</div>
+            <div class="info-card-value">31 Maio<br>2026</div>
+          </div>
+          <div class="info-card" style="background: var(--dark); border: 1px solid rgba(255,255,255,0.08);">
+            <div class="info-card-title" style="color: rgba(255,255,255,0.4);">Vagas Disponíveis</div>
+            <div class="info-card-value">16 Equipas</div>
+          </div>
+          <div class="rules-box">
+            <h4>Regulamento</h4>
+            <ul class="rules-list">
+              <li>Inscrição gratuita para alunos IPLUSO</li>
+              <li>Mínimo 5, máximo 7 jogadores por equipa</li>
+              <li>Pelo menos 1 jogador por equipa da ESCAD</li>
+              <li>Equipas mistas ou masculinas são aceites</li>
+              <li>Cartão de estudante obrigatório no dia do jogo</li>
+              <li>Fair play é condição de participação</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Form card -->
+        <div class="form-card">
+          <!-- Form view -->
+          <div id="form-view">
+            <div class="form-card-title">Dados da Equipa</div>
+            <div class="form-card-sub">Preenche todos os campos obrigatórios (*)</div>
+            <div class="form-divider"></div>
+
+            <form id="registration-form" novalidate>
+
+              <!-- Equipa -->
+              <div class="form-group-title">Equipa</div>
+              <div class="form-field">
+                <label>Nome da Equipa <span class="req">*</span></label>
+                <input type="text" id="team-name" placeholder="Ex: Os Invencíveis" required maxlength="40" />
+              </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label>Escola / Departamento <span class="req">*</span></label>
+                  <select id="escola" required>
+                    <option value="">Selecciona...</option>
+                    <option value="ESCAD">ESCAD</option>
+                    <option value="ECIA">ECIA</option>
+                    <option value="EET">EET</option>
+                    <option value="ERISA">ERISA</option>
+                    <option value="ESEL">ESEL</option>
+                    <option value="ESPA">ESPA</option>
+                    <option value="Misto">Misto (várias escolas)</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label>Turma / Curso <span class="req">*</span></label>
+                  <input type="text" id="turma" placeholder="Ex: Gestão 2º Ano" required />
+                </div>
+              </div>
+
+              <!-- Capitão -->
+              <div class="form-group-title" style="margin-top:8px;">Capitão da Equipa</div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label>Nome Completo <span class="req">*</span></label>
+                  <input type="text" id="captain-name" placeholder="Nome do capitão" required />
+                </div>
+                <div class="form-field">
+                  <label>Número de Aluno <span class="req">*</span></label>
+                  <input type="text" id="captain-id" placeholder="Ex: 2023001234" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label>Email de Contacto <span class="req">*</span></label>
+                  <input type="email" id="captain-email" placeholder="email@ipluso.pt" required />
+                </div>
+                <div class="form-field">
+                  <label>Telemóvel <span class="req">*</span></label>
+                  <input type="tel" id="captain-phone" placeholder="9XX XXX XXX" required />
+                </div>
+              </div>
+
+              <!-- Jogadores -->
+              <div class="form-group-title" style="margin-top:8px;">Jogadores <small style="color:rgba(255,255,255,0.25);font-size:11px;letter-spacing:1px;">(mín. 5 · máx. 7)</small></div>
+              <div class="players-block" id="players-list">
+                <!-- Rendered by JS -->
+              </div>
+              <button type="button" class="add-player-btn" id="add-player-btn">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                Adicionar Jogador
+              </button>
+
+              <!-- Observações -->
+              <div class="form-group-title" style="margin-top:24px;">Extra</div>
+              <div class="form-field">
+                <label>Observações</label>
+                <textarea id="notes" placeholder="Alguma informação adicional? (opcional)"></textarea>
+              </div>
+
+              <!-- Terms -->
+              <div class="checkbox-field">
+                <input type="checkbox" id="terms" required />
+                <label for="terms">
+                  Declaro que li e aceito o regulamento do IPLUSO CUP 2026 e confirmo que todos os jogadores listados são alunos do IPLUSO.
+                </label>
+              </div>
+
+              <button type="submit" class="btn-submit" id="submit-btn">
+                Submeter Inscrição →
+              </button>
+            </form>
+          </div>
+
+          <!-- Success view -->
+          <div class="success-screen" id="success-view">
+            <div class="success-icon">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                <path d="M8 18l7 7L28 11" stroke="#CC0000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="success-title">Inscrição Enviada!</div>
+            <div class="success-team" id="success-team-name"></div>
+            <div class="success-sub">
+              A tua equipa está inscrita no IPLUSO CUP 2026.<br>
+              Receberás confirmação por email em breve com todos os detalhes.<br><br>
+              <strong style="color:rgba(255,255,255,0.6);">Boa sorte! ⚽</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;">
+            <!-- ESCAD logo mark -->
+            <svg width="48" height="48" viewBox="0 0 40 40" fill="none" style="flex-shrink:0;">
+              <rect width="40" height="40" fill="#CC0000"/>
+              <circle cx="20" cy="20" r="11" stroke="white" stroke-width="1.4"/>
+              <ellipse cx="20" cy="20" rx="5.5" ry="11" stroke="white" stroke-width="1.4"/>
+              <line x1="9" y1="20" x2="31" y2="20" stroke="white" stroke-width="1.4"/>
+              <path d="M12 14.5 Q20 12.5 28 14.5" stroke="white" stroke-width="1.2" fill="none"/>
+              <path d="M12 25.5 Q20 27.5 28 25.5" stroke="white" stroke-width="1.2" fill="none"/>
+            </svg>
+            <div>
+              <div style="font-family:var(--font-b);font-size:12px;font-weight:700;color:rgba(255,255,255,0.35);letter-spacing:3px;text-transform:lowercase;margin-bottom:2px;">ipluso</div>
+              <div style="font-family:var(--font-h);font-size:22px;font-weight:900;color:var(--white);letter-spacing:3px;text-transform:uppercase;line-height:1;">ESCAD <span style="color:var(--red);">CUP</span> 2026</div>
+            </div>
+          </div>
+          <p>Escola Superior de Ciências da Administração</p>
+        </div>
+        <div class="footer-links">
+          <h4>Informação</h4>
+          <ul>
+            <li><a href="#como-funciona">Como Funciona</a></li>
+            <li><a href="#inscricao">Inscrição</a></li>
+            <li><a href="https://www.ipluso.pt/pt/" target="_blank">Site IPLUSO</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="#">Departamento de Desporto</a></li>
+            <li><a href="#">ESCAD IPLUSO</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 IPLUSO CUP · Todos os direitos reservados</p>
+        <div class="escad-badge">
+          <svg width="16" height="16" viewBox="0 0 40 40" fill="none">
+            <rect width="40" height="40" fill="#CC0000"/>
+            <circle cx="20" cy="20" r="11" stroke="white" stroke-width="1.8"/>
+            <ellipse cx="20" cy="20" rx="5.5" ry="11" stroke="white" stroke-width="1.8"/>
+            <line x1="9" y1="20" x2="31" y2="20" stroke="white" stroke-width="1.8"/>
+          </svg>
+          <span>ESCAD</span> · IPLUSO
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── Player management ──
+    let players = [
+      { id: 1, name: '', required: true },
+      { id: 2, name: '', required: true },
+      { id: 3, name: '', required: true },
+      { id: 4, name: '', required: true },
+      { id: 5, name: '', required: true },
+    ];
+    let nextId = 6;
+
+    function renderPlayers() {
+      const list = document.getElementById('players-list');
+      const addBtn = document.getElementById('add-player-btn');
+      list.innerHTML = players.map((p, i) => `
+        <div class="player-row" data-id="${p.id}">
+          <div class="player-num">${String(i + 1).padStart(2, '0')}</div>
+          <input
+            type="text"
+            placeholder="Nome completo do jogador${p.required ? ' *' : ''}"
+            value="${p.name}"
+            data-player-id="${p.id}"
+            ${p.required ? 'required' : ''}
+            maxlength="60"
+          />
+          ${players.length > 5 && !p.required ? `
+            <button type="button" class="remove-player-btn" data-remove="${p.id}" title="Remover">×</button>
+          ` : '<div style="width:32px;flex-shrink:0"></div>'}
+        </div>
+      `).join('');
+
+      // Show/hide add button
+      addBtn.style.display = players.length >= 7 ? 'none' : 'flex';
+
+      // Bind remove buttons
+      list.querySelectorAll('[data-remove]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = parseInt(btn.dataset.remove);
+          players = players.filter(p => p.id !== id);
+          renderPlayers();
+        });
+      });
+
+      // Bind input changes
+      list.querySelectorAll('[data-player-id]').forEach(input => {
+        input.addEventListener('input', () => {
+          const id = parseInt(input.dataset.playerId);
+          const p = players.find(p => p.id === id);
+          if (p) p.name = input.value;
+        });
+      });
+    }
+
+    document.getElementById('add-player-btn').addEventListener('click', () => {
+      if (players.length < 7) {
+        players.push({ id: nextId++, name: '', required: false });
+        renderPlayers();
+      }
+    });
+
+    renderPlayers();
+
+    // ── Form submission ──
+    document.getElementById('registration-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const btn = document.getElementById('submit-btn');
+      const teamName = document.getElementById('team-name').value.trim();
+      const escola = document.getElementById('escola').value;
+      const turma = document.getElementById('turma').value.trim();
+      const captainName = document.getElementById('captain-name').value.trim();
+      const captainId = document.getElementById('captain-id').value.trim();
+      const captainEmail = document.getElementById('captain-email').value.trim();
+      const captainPhone = document.getElementById('captain-phone').value.trim();
+      const terms = document.getElementById('terms').checked;
+      const notes = document.getElementById('notes').value.trim();
+
+      // Collect player names from DOM
+      const playerInputs = document.querySelectorAll('[data-player-id]');
+      const playerNames = Array.from(playerInputs).map(i => i.value.trim()).filter(Boolean);
+
+      // Validation
+      const errors = [];
+      if (!teamName)        errors.push('Nome da equipa é obrigatório');
+      if (!escola)          errors.push('Escola/Departamento é obrigatório');
+      if (!turma)           errors.push('Turma/Curso é obrigatório');
+      if (!captainName)     errors.push('Nome do capitão é obrigatório');
+      if (!captainId)       errors.push('Número de aluno do capitão é obrigatório');
+      if (!captainEmail || !captainEmail.includes('@')) errors.push('Email válido é obrigatório');
+      if (!captainPhone)    errors.push('Telemóvel é obrigatório');
+      if (playerNames.length < 5) errors.push(`Precisas de pelo menos 5 jogadores (tens ${playerNames.length})`);
+      if (!terms)           errors.push('Tens de aceitar o regulamento');
+
+      if (errors.length > 0) {
+        alert('Por favor corrige os seguintes erros:\n\n• ' + errors.join('\n• '));
+        return;
+      }
+
+      // Submit
+      btn.disabled = true;
+      btn.textContent = 'A enviar...';
+
+      // Simulate submission (replace with real API/Supabase call)
+      await new Promise(r => setTimeout(r, 1200));
+
+      // Show success
+      document.getElementById('form-view').style.display = 'none';
+      const successView = document.getElementById('success-view');
+      document.getElementById('success-team-name').textContent = teamName.toUpperCase();
+      successView.classList.add('show');
+      successView.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // ── Smooth nav highlight ──
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
